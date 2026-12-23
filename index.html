@@ -35,10 +35,6 @@
     .hero-title h1{width:fit-content;font-size:clamp(3.75rem,12vw,9rem);line-height:.9;letter-spacing:-.075em}
     .hero.is-lit :is(.intro,.hero-title,.cue){text-shadow:0 2px 12px #050609,0 0 24px #050609}
     @keyframes title-appear{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:translateY(0)}}
-    .button{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:46px;
-      padding:.68rem 1.1rem;border:1px solid var(--blue);border-radius:3px;background:var(--blue);
-      color:#11202c;font:650 .9rem/1.35 system-ui,sans-serif;text-decoration:none;cursor:pointer}
-    .button:hover{background:#d9ecf7;border-color:#d9ecf7}
     .light-button{
       display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:3rem;
       padding:.5rem 1.15rem;border:1px solid transparent;border-block-color:#aebfe080;
@@ -68,8 +64,7 @@
     .factbox dt{color:var(--dim);font-size:.8rem}
     .factbox dd{margin-top:.2rem}
     .duration{color:var(--dim);font-size:.9rem}
-    .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;
-      margin-top:.5rem;padding-inline:var(--details-inset)}
+    .actions{margin-top:.5rem;padding-inline:var(--details-inset)}
     .text-link{display:inline-block;min-height:44px;padding-block:.65rem;color:var(--dim);font-size:.9rem;
       text-decoration-color:#8aa2bb80;transition:color .25s ease,text-decoration-color .25s ease}
     .text-link span[aria-hidden]{text-decoration:none;display:inline-block}
@@ -173,7 +168,6 @@
     .is-iphone .event-info .factbox .text-link:focus-visible{
       color:var(--ink);text-decoration:underline
     }
-    .is-iphone .event-info .actions{margin-top:0;padding:0}
     @media(orientation:portrait){
       .is-iphone .intro{max-width:23ch;font-size:clamp(1.4rem,6.1vw,1.8rem)}
       .is-iphone .light-slot{margin-top:1rem}
@@ -245,8 +239,7 @@
             </div>
           </dl>
           <div class="actions">
-            <a class="button" target="_blank" rel="noopener" id="tickets" hidden>Скачать билеты <span aria-hidden="true">↓</span></a>
-            <a class="text-link calendar-link" href="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=FUGA%20%E2%80%94%20Janusz%20Orlik&amp;dates=20270206T180000Z%2F20270206T185000Z&amp;stz=Europe%2FWarsaw&amp;etz=Europe%2FWarsaw&amp;location=Pawilon%20Ta%C5%84ca%2C%20Wybrze%C5%BCe%20Ko%C5%9Bciuszkowskie%2022%2C%20Warszawa" target="_blank" rel="noopener">
+            <a class="text-link calendar-link" href="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=FUGA%20%E2%80%94%20Janusz%20Orlik&amp;dates=20270206T180000Z%2F20270206T185000Z&amp;stz=Europe%2FWarsaw&amp;etz=Europe%2FWarsaw&amp;location=Pawilon%20Ta%C5%84ca%2C%20Wybrze%C5%BCe%20Ko%C5%9Bciuszkowskie%2022%2C%20Warszawa&amp;details=%D0%91%D0%B8%D0%BB%D0%B5%D1%82%D1%8B%20(PDF)%3A%20https%3A%2F%2Fdrive.google.com%2Ffile%2Fd%2F1WRGGlDCWvCsyNxD817FtMrmOamOLQWAg%2Fview%3Fusp%3Ddrive_link" target="_blank" rel="noopener">
               В Google Календарь&nbsp;<span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -255,14 +248,6 @@
     </div>
   </main>
   <script>
-    // Вставьте ссылку на PDF с билетами на Google Диске.
-    const ticketUrl = '';
-    if (ticketUrl) {
-      const tickets = document.querySelector('#tickets');
-      tickets.href = ticketUrl;
-      tickets.hidden = false;
-    }
-
     const light = document.querySelector('#light');
     const hero = light.closest('.hero');
     const heroTitle = document.querySelector('#hero-title');
@@ -303,7 +288,7 @@
       timeRow.querySelector('dt').textContent = 'Когда';
       timeRow.querySelector('.duration').prepend(date + ' ');
       timeRow.querySelector('dd').append(eventInfo.querySelector('.calendar-link'));
-      if (!ticketUrl) eventInfo.querySelector('.actions').hidden = true;
+      eventInfo.querySelector('.actions').remove();
 
       const mapLink = eventInfo.querySelector('.map-link');
       mapLink.before(mapLink.querySelector('.venue-address'));

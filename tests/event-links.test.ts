@@ -63,3 +63,10 @@ test("Google Maps and Google Calendar both use the venue shown in the invitation
   assert.equal(maps.searchParams.get("query"), address);
   assert.equal(findLink("calendar.google.com").searchParams.get("location"), address);
 });
+
+test("Tickets are included in the Calendar event description without a separate button", () => {
+  const details = findLink("calendar.google.com").searchParams.get("details");
+  assert.ok(details, "Missing Calendar event description");
+  assert.match(details, /^Билеты \(PDF\): https:\/\/drive\.google\.com\/file\/d\/[^/?]+\/view(?:\?\S+)?$/);
+  assert.doesNotMatch(page, /id="tickets"|Скачать билеты/);
+});
